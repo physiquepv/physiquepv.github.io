@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T17:29:19.429Z",
+  "generatedAt": "2026-12-04T14:02:01.751Z",
   "group": "S3MIASHS",
   "tdGroup": "S3MIASHS TD 2",
   "label": "L2 MIASHS — Semestre 3",
@@ -29,20 +29,6 @@
   ],
   "source": "https://edt.uvsq.fr/cal?vt=agendaWeek&et=group&fid0=S3MIASHS",
   "fetchedWeeks": [
-    "2026-08-24",
-    "2026-08-31",
-    "2026-09-07",
-    "2026-09-14",
-    "2026-09-21",
-    "2026-09-28",
-    "2026-10-05",
-    "2026-10-12",
-    "2026-10-19",
-    "2026-10-26",
-    "2026-11-02",
-    "2026-11-09",
-    "2026-11-16",
-    "2026-11-23",
     "2026-11-30",
     "2026-12-07",
     "2026-12-14",
@@ -51,50 +37,8 @@
     "2027-01-04",
     "2027-01-11"
   ],
-  "contentHash": "4ab39640-97776",
+  "contentHash": "1325a819-97890",
   "changes": [
-    {
-      "kind": "removed",
-      "date": "2026-11-03",
-      "startMin": 830,
-      "endMin": 920,
-      "time": "13:50 - 15:20",
-      "title": "Anglais UE2",
-      "type": "Annulation",
-      "room": "",
-      "cat": "anglais",
-      "groups": [
-        "S3MIASHS TD 2"
-      ],
-      "eventId": "-1742255826:1073733534:17:5798251:12",
-      "reason": "",
-      "detectedAt": "2026-11-02T17:26:22.815Z",
-      "previous": {
-        "time": "13:50 - 15:20",
-        "room": "",
-        "type": "Annulation",
-        "cancelled": true
-      }
-    },
-    {
-      "kind": "added",
-      "date": "2026-11-03",
-      "startMin": 1030,
-      "endMin": 1120,
-      "time": "17:10 - 18:40",
-      "title": "Initiation aux bases de données",
-      "type": "TD Cartable Numérique",
-      "room": "ALSACE - DESCARTES",
-      "cat": "info",
-      "groups": [
-        "S3MIASHS TD 1",
-        "S3MIASHS TD 2"
-      ],
-      "eventId": "-1742255826:1073733534:17:5889187:12",
-      "reason": "",
-      "detectedAt": "2026-11-02T17:26:22.815Z",
-      "previous": null
-    },
     {
       "kind": "room",
       "date": "2026-11-05",
@@ -800,6 +744,52 @@
     {
       "kind": "moved",
       "date": "2026-12-11",
+      "startMin": 830,
+      "endMin": 960,
+      "time": "13:50 - 16:00",
+      "title": "Microéconomie 2",
+      "type": "Contrôle continu",
+      "room": "AMPHI G - FERMAT",
+      "cat": "micro",
+      "groups": [
+        "S3MIASHS"
+      ],
+      "eventId": "-1742255826:1073733534:17:5930861:17",
+      "reason": "",
+      "detectedAt": "2026-12-04T14:02:01.751Z",
+      "previous": {
+        "time": "14:00 - 16:00",
+        "room": "AMPHI G - FERMAT",
+        "type": "CM",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "updated",
+      "date": "2026-12-11",
+      "startMin": 830,
+      "endMin": 960,
+      "time": "13:50 - 16:00",
+      "title": "Microéconomie 2",
+      "type": "Contrôle continu",
+      "room": "AMPHI G - FERMAT",
+      "cat": "micro",
+      "groups": [
+        "S3MIASHS"
+      ],
+      "eventId": "-1742255826:1073733534:17:5930861:17",
+      "reason": "",
+      "detectedAt": "2026-12-04T14:02:01.751Z",
+      "previous": {
+        "time": "14:00 - 16:00",
+        "room": "AMPHI G - FERMAT",
+        "type": "CM",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "moved",
+      "date": "2026-12-11",
       "startMin": 980,
       "endMin": 1070,
       "time": "16:20 - 17:50",
@@ -930,6 +920,52 @@
         "time": "10:50 - 12:20",
         "room": "AMPHI G - FERMAT",
         "type": "CM",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "room",
+      "date": "2026-12-14",
+      "startMin": 930,
+      "endMin": 1020,
+      "time": "15:30 - 17:00",
+      "title": "Microéconomie 2",
+      "type": "Contrôle Continu de substitution",
+      "room": "AMPHI H - FERMAT",
+      "cat": "micro",
+      "groups": [
+        "S3MIASHS"
+      ],
+      "eventId": "-1742255826:1073733534:17:5930860:18",
+      "reason": "",
+      "detectedAt": "2026-12-04T14:02:01.751Z",
+      "previous": {
+        "time": "15:30 - 17:00",
+        "room": "2206 - FERMAT",
+        "type": "TD",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "updated",
+      "date": "2026-12-14",
+      "startMin": 930,
+      "endMin": 1020,
+      "time": "15:30 - 17:00",
+      "title": "Microéconomie 2",
+      "type": "Contrôle Continu de substitution",
+      "room": "AMPHI H - FERMAT",
+      "cat": "micro",
+      "groups": [
+        "S3MIASHS"
+      ],
+      "eventId": "-1742255826:1073733534:17:5930860:18",
+      "reason": "",
+      "detectedAt": "2026-12-04T14:02:01.751Z",
+      "previous": {
+        "time": "15:30 - 17:00",
+        "room": "2206 - FERMAT",
+        "type": "TD",
         "cancelled": false
       }
     },
@@ -3403,7 +3439,7 @@
     },
     "2026-11-30": {
       "monday": "2026-11-30",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3593,7 +3629,7 @@
     },
     "2026-12-07": {
       "monday": "2026-12-07",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3742,12 +3778,12 @@
           "teacher": "Victor Vilaca Da Rocha"
         },
         {
-          "id": "-1742255826:1073733534:17:5784249:17",
-          "start": "2026-12-11T14:00:00",
+          "id": "-1742255826:1073733534:17:5930861:17",
+          "start": "2026-12-11T13:50:00",
           "end": "2026-12-11T16:00:00",
-          "description": "CM\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 ( S3MIASHS ) [S3MIASHS]\r\n\r\n<br />\r\n\r\nAMPHI G - FERMAT (117 / 57) [Amphith&#233;&#226;tre]\r\n\r\n<br />\r\n\r\nLSEC311*-Micro&#233;conomie 2 [LSEC311*]\r\n\r\n<br />\r\n\r\n\r\n",
-          "eventCategory": "CM",
-          "backgroundColor": "#00FFFF",
+          "description": "Contr&#244;le continu\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 ( S3MIASHS ) [S3MIASHS]\r\n\r\n<br />\r\n\r\nAMPHI G - FERMAT (117 / 57) [Amphith&#233;&#226;tre]\r\n\r\n<br />\r\n\r\nLSEC311*-Micro&#233;conomie 2 [LSEC311*]\r\n\r\n<br />\r\n\r\n\r\n",
+          "eventCategory": "Contrôle continu",
+          "backgroundColor": "#FF00FF",
           "modules": [
             "LSEC311*"
           ],
@@ -3768,7 +3804,7 @@
     },
     "2026-12-14": {
       "monday": "2026-12-14",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3809,12 +3845,12 @@
           "teacher": "Sarah Nandnaba"
         },
         {
-          "id": "-1742255826:1073733534:17:5800994:18",
+          "id": "-1742255826:1073733534:17:5930860:18",
           "start": "2026-12-14T15:30:00",
           "end": "2026-12-14T17:00:00",
-          "description": "TD\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 TD 2  [S3MIASHS TD 2]\r\n\r\n<br />\r\n\r\n2206 - FERMAT\r\n\r\n<br />\r\n\r\nLSEC311*-Micro&#233;conomie 2 [LSEC311*]\r\n\r\n<br />\r\n\r\n\r\n",
-          "eventCategory": "TD",
-          "backgroundColor": "#FFFF00",
+          "description": "Contr&#244;le Continu de substitution\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 ( S3MIASHS ) [S3MIASHS]\r\n\r\n<br />\r\n\r\nAMPHI H - FERMAT (114 / 61)\r\n\r\n<br />\r\n\r\nLSEC311*-Micro&#233;conomie 2 [LSEC311*]\r\n\r\n<br />\r\n\r\n\r\n",
+          "eventCategory": "Contrôle Continu de substitution",
+          "backgroundColor": "#F265DC",
           "modules": [
             "LSEC311*"
           ],
@@ -3920,21 +3956,21 @@
     },
     "2026-12-21": {
       "monday": "2026-12-21",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2026-12-28": {
       "monday": "2026-12-28",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2027-01-04": {
       "monday": "2027-01-04",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3991,7 +4027,7 @@
     },
     "2027-01-11": {
       "monday": "2027-01-11",
-      "fetchedAt": "2026-12-03T17:29:19.429Z",
+      "fetchedAt": "2026-12-04T14:02:01.751Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
