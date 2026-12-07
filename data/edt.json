@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T14:02:01.751Z",
+  "generatedAt": "2026-12-07T15:05:33.032Z",
   "group": "S3MIASHS",
   "tdGroup": "S3MIASHS TD 2",
   "label": "L2 MIASHS — Semestre 3",
@@ -29,7 +29,6 @@
   ],
   "source": "https://edt.uvsq.fr/cal?vt=agendaWeek&et=group&fid0=S3MIASHS",
   "fetchedWeeks": [
-    "2026-11-30",
     "2026-12-07",
     "2026-12-14",
     "2026-12-21",
@@ -37,77 +36,8 @@
     "2027-01-04",
     "2027-01-11"
   ],
-  "contentHash": "1325a819-97890",
+  "contentHash": "5eea792a-98482",
   "changes": [
-    {
-      "kind": "room",
-      "date": "2026-11-05",
-      "startMin": 580,
-      "endMin": 670,
-      "time": "09:40 - 11:10",
-      "title": "Initiation aux bases de données",
-      "type": "CM",
-      "room": "AMPHI D - DESCARTES",
-      "cat": "info",
-      "groups": [
-        "S3LDDMP",
-        "S3MATHS",
-        "S3MIASHS"
-      ],
-      "eventId": "-1742255826:1073733534:17:5779518:12",
-      "reason": "",
-      "detectedAt": "2026-11-02T17:26:22.815Z",
-      "previous": {
-        "time": "09:40 - 11:10",
-        "room": "AMPHI E - DESCARTES",
-        "type": "CM",
-        "cancelled": false
-      }
-    },
-    {
-      "kind": "added",
-      "date": "2026-11-05",
-      "startMin": 1030,
-      "endMin": 1120,
-      "time": "17:10 - 18:40",
-      "title": "Initiation aux bases de données",
-      "type": "TD Cartable Numérique",
-      "room": "ALSACE - DESCARTES",
-      "cat": "info",
-      "groups": [
-        "S3MIASHS TD 1",
-        "S3MIASHS TD 2"
-      ],
-      "eventId": "-1742255826:1073733534:17:5893520:12",
-      "reason": "",
-      "detectedAt": "2026-11-02T17:26:22.815Z",
-      "previous": null
-    },
-    {
-      "kind": "removed",
-      "date": "2026-11-06",
-      "startMin": 1030,
-      "endMin": 1120,
-      "time": "17:10 - 18:40",
-      "title": "Initiation aux bases de données",
-      "type": "Contrôle continu",
-      "room": "AMPHI BERTIN - BUFFON / AMPHI J - FERMAT",
-      "cat": "info",
-      "groups": [
-        "S3LDDMP",
-        "S3MATHS",
-        "S3MIASHS"
-      ],
-      "eventId": "-1742255826:1073733534:17:5882722:12",
-      "reason": "",
-      "detectedAt": "2026-11-02T17:26:22.815Z",
-      "previous": {
-        "time": "17:10 - 18:40",
-        "room": "AMPHI BERTIN - BUFFON / AMPHI J - FERMAT",
-        "type": "Contrôle continu",
-        "cancelled": false
-      }
-    },
     {
       "kind": "added",
       "date": "2026-11-09",
@@ -740,6 +670,50 @@
         "type": "Contrôle continu",
         "cancelled": false
       }
+    },
+    {
+      "kind": "moved",
+      "date": "2026-12-11",
+      "startMin": 580,
+      "endMin": 670,
+      "time": "09:40 - 11:10",
+      "title": "Analyse 2 et Algèbre linéaire 2",
+      "type": "TD",
+      "room": "G105 - GERMAIN",
+      "cat": "maths",
+      "groups": [
+        "S3MIASHS TD 1",
+        "S3PHYTDOP-02B"
+      ],
+      "eventId": "-1742255826:1073733534:17:5933307:17",
+      "reason": "",
+      "detectedAt": "2026-12-07T15:05:33.032Z",
+      "previous": {
+        "time": "09:40 - 12:50",
+        "room": "G105 - GERMAIN",
+        "type": "TD",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "added",
+      "date": "2026-12-11",
+      "startMin": 680,
+      "endMin": 770,
+      "time": "11:20 - 12:50",
+      "title": "Analyse 2 et Algèbre linéaire 2",
+      "type": "Contrôle continu",
+      "room": "AMPHI J - FERMAT",
+      "cat": "maths",
+      "groups": [
+        "S3MIASHS TD 1",
+        "S3PHYTD-01",
+        "S3PHYTD-02"
+      ],
+      "eventId": "-1742255826:1073733534:17:5929140:17",
+      "reason": "",
+      "detectedAt": "2026-12-07T15:05:33.032Z",
+      "previous": null
     },
     {
       "kind": "moved",
@@ -3629,7 +3603,7 @@
     },
     "2026-12-07": {
       "monday": "2026-12-07",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3766,9 +3740,9 @@
           "teacher": "Laurent Yeh"
         },
         {
-          "id": "-1742255826:1073733534:17:5855063:17",
+          "id": "-1742255826:1073733534:17:5933307:17",
           "start": "2026-12-11T09:40:00",
-          "end": "2026-12-11T12:50:00",
+          "end": "2026-12-11T11:10:00",
           "description": "TD\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 TD 1  [S3MIASHS TD 1]<br />L2 PHYS TD02 OPTION ME312/PH302N [S3PHYTDOP-02B]\r\n\r\n<br />\r\n\r\nG105 - GERMAIN\r\n\r\n<br />\r\n\r\nLSMA302-Analyse 2 et Alg&#232;bre lin&#233;aire 2 [LSMA302]\r\n\r\n<br />\r\n\r\n\r\n",
           "eventCategory": "TD",
           "backgroundColor": "#FFFF00",
@@ -3776,6 +3750,18 @@
             "LSMA302"
           ],
           "teacher": "Victor Vilaca Da Rocha"
+        },
+        {
+          "id": "-1742255826:1073733534:17:5929140:17",
+          "start": "2026-12-11T11:20:00",
+          "end": "2026-12-11T12:50:00",
+          "description": "Contr&#244;le continu\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 TD 1  [S3MIASHS TD 1]<br />L2 PHYSIQUE TD 01 [S3PHYTD-01]<br />L2 PHYSIQUE TD 02 [S3PHYTD-02]\r\n\r\n<br />\r\n\r\nAMPHI J - FERMAT (176 / 92) [Amphith&#233;&#226;tre]\r\n\r\n<br />\r\n\r\nLSMA302-Analyse 2 et Alg&#232;bre lin&#233;aire 2 [LSMA302]\r\n\r\n<br />\r\n\r\n\r\n",
+          "eventCategory": "Contrôle continu",
+          "backgroundColor": "#FF00FF",
+          "modules": [
+            "LSMA302"
+          ],
+          "teacher": "Oleksiy Khorunzhiy / Victor Vilaca Da Rocha"
         },
         {
           "id": "-1742255826:1073733534:17:5930861:17",
@@ -3804,7 +3790,7 @@
     },
     "2026-12-14": {
       "monday": "2026-12-14",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3956,21 +3942,21 @@
     },
     "2026-12-21": {
       "monday": "2026-12-21",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2026-12-28": {
       "monday": "2026-12-28",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2027-01-04": {
       "monday": "2027-01-04",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -4027,7 +4013,7 @@
     },
     "2027-01-11": {
       "monday": "2027-01-11",
-      "fetchedAt": "2026-12-04T14:02:01.751Z",
+      "fetchedAt": "2026-12-07T15:05:33.032Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
