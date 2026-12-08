@@ -21,7 +21,7 @@ function loadCore(source) {
   const end = source.indexOf("CORE-END");
   assert.ok(start > 0 && end > start, "marqueurs CORE-START / CORE-END introuvables");
   const code = source.slice(source.indexOf("*/", start) + 2, source.lastIndexOf("/*", source.indexOf("CORE-END")));
-  const factory = new Function(`${code}; return { parseEvent, isMyCourse, changeAppliesToTd, buildWeek, weeksFromEvents, findRecurringCancellations, normalizeGroupCode, decodeEntities, mondayOf, addDaysISO, nextWeekdayISO, openingDateISO, slotOf, familyOf, CONFIG, fallbackWeeks };`);
+  const factory = new Function(`${code}; return { parseEvent, isMyCourse, isExamCourse, examSubject, changeAppliesToTd, buildWeek, weeksFromEvents, findRecurringCancellations, normalizeGroupCode, decodeEntities, mondayOf, addDaysISO, nextWeekdayISO, openingDateISO, slotOf, familyOf, CONFIG, fallbackWeeks };`);
   return factory();
 }
 
@@ -329,6 +329,41 @@ test("weeksFromEvents rattache un cours du samedi au lundi de sa semaine", (core
   const weeks = core.weeksFromEvents([{ id: "sam", start: "2026-11-14T09:40:00", end: "2026-11-14T11:10:00", description: "CM\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 [S3MIASHS]" }]);
   assert.deepEqual(Object.keys(weeks), ["2026-11-09"]);
   assert.equal(weeks["2026-11-09"].events.length, 1);
+});
+
+test("isExamCourse ne retient que les épreuves publiées par l'université", (core, data) => {
+  const events = Object.values(data.weeks).flatMap((week) => week.events);
+  const exam = events.find((event) => event.eventCategory === "Examen Session 1");
+  const course = events.find((event) => event.eventCategory === "CM");
+  const controle = events.find((event) => event.eventCategory === "Contrôle continu");
+  assert.equal(core.isExamCourse(core.parseEvent(exam)), true, "« Examen Session 1 » est une épreuve");
+  assert.equal(core.isExamCourse(core.parseEvent(course)), false, "un CM n'est pas une épreuve");
+  assert.equal(core.isExamCourse(core.parseEvent(controle)), false, "le contrôle continu n'est pas une session d'examen");
+  assert.equal(core.isExamCourse({ type: "Examen de rattrapage", source: "live" }), true, "une session de rattrapage est une épreuve");
+  assert.equal(core.isExamCourse({ type: "Examen blanc", source: "personal" }), false, "un rendez-vous personnel n'est jamais un examen officiel");
+  assert.equal(core.isExamCourse(null), false);
+});
+
+test("examSubject retrouve la matière derrière le module générique « EXAMEN L2 SESSION 1 »", (core, data) => {
+  const raw = Object.values(data.weeks).flatMap((week) => week.events)
+    .find((event) => event.eventCategory === "Examen Session 1" && event.modules.includes("EXAMEN L2 SESSION 1"));
+  const parsed = core.parseEvent(raw);
+  assert.equal(parsed.title, "EXAMEN L2 SESSION 1");
+  assert.equal(parsed.subject, "Initiation aux bases de données");
+  assert.equal(core.examSubject(parsed), "Initiation aux bases de données");
+  assert.equal(core.examSubject({ title: "Macroéconomie 2" }), "Macroéconomie 2", "sans module générique, le titre suffit");
+});
+
+test("buildWeek conserve les épreuves de la session de janvier", (core, data) => {
+  const recurring = core.findRecurringCancellations(data.weeks);
+  const view = core.buildWeek("2027-01-04", data.weeks["2027-01-04"].events, null, { live: true, recurringCancellations: recurring });
+  const thursday = view.days[3];
+  assert.equal(thursday.name, "Jeudi");
+  assert.deepEqual(thursday.courses.map((course) => course.time), ["09:30 - 12:10", "13:30 - 15:30"]);
+  assert.ok(thursday.courses.every((course) => core.isExamCourse(course)), "les deux créneaux du jeudi sont des examens");
+  assert.equal(core.examSubject(thursday.courses[0]), "Initiation aux bases de données");
+  assert.equal(core.examSubject(thursday.courses[1]), "Microéconomie 2");
+  assert.equal(view.days.reduce((sum, day) => sum + day.courses.filter((course) => core.isExamCourse(course)).length, 0), 4);
 });
 
 /* ------------------------------------------------------------------ runner */
