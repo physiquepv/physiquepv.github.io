@@ -61,6 +61,13 @@ try{
   --today-bg:#eef0ff;
   --today-text:#3730a3;
 
+  /* examens : rouge vif (blanc dessus = 4,8:1), décliné pour les fonds clairs */
+  --exam:#dc2626;
+  --exam-hover:#b91c1c;
+  --exam-ink:#b91c1c;
+  --exam-soft:#fef2f2;
+  --exam-border:#fecaca;
+
   --radius-sm:7px;
   --radius-md:9px;
   --radius-lg:12px;
@@ -109,6 +116,12 @@ try{
   --today:#8b8cf9;
   --today-bg:#1d1f36;
   --today-text:#c7c8fe;
+
+  --exam:#dc2626;
+  --exam-hover:#b91c1c;
+  --exam-ink:#fca5a5;
+  --exam-soft:#2a1215;
+  --exam-border:#7f1d1d;
 
   --shadow-xs:0 1px 2px rgba(0,0,0,.4);
   --shadow-sm:0 1px 3px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);
@@ -436,6 +449,33 @@ button,a,select,[role="button"],.card{touch-action:manipulation}
 .btn.danger{--btn-bg:#dc2626;--btn-bd:#dc2626;--btn-fg:#fff}
 .btn.danger:hover:not(:disabled){--btn-bg:#b91c1c;--btn-bd:#b91c1c;--btn-fg:#fff}
 .btn.sm{height:28px;min-height:28px;padding:0 9px;font-size:11.5px;border-radius:var(--radius-sm)}
+
+/* bouton « Examens » : rouge, avec le nombre d'épreuves à venir. Sans examen
+   publié, il redevient un bouton neutre (pas de fausse alerte). */
+.btn.exams{--btn-bg:var(--exam);--btn-bd:var(--exam);--btn-fg:#fff;padding:0 10px}
+.btn.exams:hover:not(:disabled){--btn-bg:var(--exam-hover);--btn-bd:var(--exam-hover);--btn-fg:#fff}
+.btn.exams:active:not(:disabled){--btn-bg:var(--exam-hover)}
+.btn.exams.empty{--btn-bg:var(--surface);--btn-bd:var(--border);--btn-fg:var(--text-soft)}
+.btn.exams.empty:hover:not(:disabled){--btn-bg:var(--subtle);--btn-bd:var(--border-strong);--btn-fg:var(--text)}
+.btn.exams.empty svg{color:var(--muted)}
+.exams-count{
+  position:absolute;
+  top:-5px;right:-5px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:17px;height:17px;
+  padding:0 4px;
+  color:var(--exam-ink);
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
+  letter-spacing:0;
+  border:2px solid var(--surface);
+  border-radius:999px;
+  background:var(--surface);
+}
+.exams-count[hidden]{display:none}
 
 /* barre de navigation segmentée (semaine précédente / aujourd'hui / suivante) */
 .segmented{
@@ -1256,6 +1296,28 @@ html:not([data-theme="dark"]) .day-body{background-color:color-mix(in srgb,var(-
 .cal-day.today .cal-dot.has{background:var(--today)}
 .cal-day.week-selected .cal-dot.has{background:var(--text)}
 .cal-day.today .cal-dot.has{background:var(--today-text)}
+/* Jours d'examen : rouge vif, impossible à rater. Placé après les autres états
+   pour passer devant « semaine ouverte », « aujourd'hui » et « week-end » ; la
+   pastille « EXAM » évite de ne compter que sur la couleur. */
+.cal-day.exam{color:#fff;font-weight:750;border-color:var(--exam);background:var(--exam);box-shadow:0 1px 3px rgba(220,38,38,.45)}
+.cal-day.exam:hover:not(:disabled){color:#fff;border-color:var(--exam-hover);background:var(--exam-hover)}
+.cal-day.exam.weekend{opacity:1}
+.cal-day.exam.selected{box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--exam)}
+.cal-day.exam.unavailable{opacity:.62}
+.cal-day.exam.outside{opacity:.7}
+.cal-day.exam .cal-dot{display:none}
+.cal-tag{display:none;font-size:7.5px;font-weight:800;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.cal-day.exam .cal-tag{display:block}
+.cal-month{position:relative}
+.cal-month.has-exam::after{
+  content:"";
+  position:absolute;
+  top:3px;right:3px;
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--exam);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--exam) 22%,transparent);
+}
 .cal-summary{margin:-3px 0 0;color:var(--muted);font-size:10.5px;font-weight:550;text-align:center}
 .cal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:9px;border-top:1px solid var(--border)}
 .cal-hint{margin:0;color:var(--muted);font-size:10.5px;line-height:1.45;text-align:left}
@@ -1298,6 +1360,81 @@ html:not([data-theme="dark"]) .day-body{background-color:color-mix(in srgb,var(-
 }
 @keyframes sheetIn{from{opacity:.5;transform:translateY(26px)}to{opacity:1;transform:none}}
 
+/* --------------------------------------------------------------- examens */
+.exams-next{
+  padding:11px 12px;
+  border:1px solid var(--exam-border);
+  border-radius:var(--radius-lg);
+  background:var(--exam-soft);
+}
+.exams-next-kicker{color:var(--exam-ink);font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.exams-next-date{margin-top:3px;color:var(--text);font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.2}
+.exams-next-sub{margin-top:3px;color:var(--text-soft);font-size:12px;line-height:1.45}
+.exams-next-sub b{color:var(--text);font-weight:650}
+.exams-list{display:flex;flex-direction:column;gap:6px;list-style:none}
+.exams-sep{margin:4px 2px 0;color:var(--muted);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.exam-item{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  padding:9px 11px;
+  color:var(--text);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  border:1px solid var(--border);
+  border-left:4px solid var(--exam);
+  border-radius:var(--radius-md);
+  background:var(--surface);
+  transition:background-color .12s ease,border-color .12s ease;
+}
+.exam-item:hover:not(:disabled){border-color:var(--border-strong);border-left-color:var(--exam);background:var(--subtle)}
+.exam-item:disabled{cursor:default}
+.exam-item.past{opacity:.6}
+.exam-item.cancelled{border-left-color:var(--muted)}
+.exam-item.cancelled .exam-subject{text-decoration:line-through}
+.exam-date{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:46px}
+.exam-weekday{color:var(--exam-ink);font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.exam-day{color:var(--text);font-size:17px;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
+.exam-month{color:var(--muted);font-size:9.5px;font-weight:600}
+.exam-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.exam-subject{color:var(--text);font-size:12.5px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.exam-meta{color:var(--muted);font-size:10.5px;line-height:1.4;overflow-wrap:anywhere}
+.exam-flag{
+  display:inline-block;
+  margin-right:5px;
+  padding:1px 5px;
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  border-radius:4px;
+  background:var(--muted);
+}
+.exam-when{
+  justify-self:end;
+  padding:3px 8px;
+  color:var(--exam-ink);
+  font-size:10.5px;
+  font-weight:700;
+  white-space:nowrap;
+  border-radius:999px;
+  background:var(--exam-soft);
+}
+.exam-item.past .exam-when{color:var(--muted);background:var(--subtle)}
+.exams-empty{
+  padding:14px 12px;
+  color:var(--text-soft);
+  font-size:12px;
+  line-height:1.5;
+  text-align:center;
+  border:1px dashed var(--border-strong);
+  border-radius:var(--radius-lg);
+}
+
 /* -------------------------------------------------------------- mobile */
 @media screen and (max-width:860px){
   body{overflow:hidden}
@@ -1311,6 +1448,9 @@ html:not([data-theme="dark"]) .day-body{background-color:color-mix(in srgb,var(-
   .segmented .btn.icon{width:30px}
   .btn{height:34px;min-height:34px;padding:0 11px;font-size:11.5px}
   .btn.icon{width:34px}
+  /* sur téléphone, le bouton « Examens » se réduit à son icône et au compteur */
+  .btn.exams{width:34px;padding:0}
+  .btn.exams .exams-label{display:none}
   .menu-item{height:38px}
   .menu{right:-2px;width:min(280px,calc(100vw - 20px))}
   .changes{max-height:46vh;padding:10px}
@@ -1577,6 +1717,7 @@ html:not([data-theme="dark"]) .day-body{background-color:color-mix(in srgb,var(-
 <button class="btn today" id="today" type="button" onclick="jumpToTarget(true)" title="Revenir à aujourd'hui">Aujourd'hui</button>
 <button class="btn icon" id="next" type="button" onclick="changeWeek(1)" aria-label="Semaine suivante" title="Semaine suivante (→)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 3.6 10.6 8l-4.4 4.4"/></svg></button>
 </div>
+<button class="btn exams empty" id="examsBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="examsDialog" aria-label="Voir les dates d'examen" title="Voir les dates d'examen"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 2.4h4.6l3 3v7.4a.8.8 0 0 1-.8.8H4.2a.8.8 0 0 1-.8-.8V3.2a.8.8 0 0 1 .8-.8Z"/><path d="M8.6 2.6v3h3"/><path d="M5.8 8.6h4.4M5.8 11h4.4"/></svg><span class="exams-label">Examens</span><span class="exams-count" id="examsCount" hidden></span></button>
 <button class="btn icon" id="moreBtn" type="button" aria-haspopup="true" aria-controls="moreMenu" aria-expanded="false" aria-label="Plus d'options" title="Plus d'options"><svg viewBox="0 0 16 16" aria-hidden="true"><circle class="dot" cx="3.3" cy="8" r="1.15"/><circle class="dot" cx="8" cy="8" r="1.15"/><circle class="dot" cx="12.7" cy="8" r="1.15"/></svg></button>
 </div>
 <div id="moreMenu" class="menu" role="menu" hidden>
@@ -1651,8 +1792,29 @@ html:not([data-theme="dark"]) .day-body{background-color:color-mix(in srgb,var(-
 <div class="cal-grid" id="calGrid" role="group" aria-label="Jours du mois"></div>
 <p class="cal-summary" id="calSummary"></p>
 <footer class="cal-foot">
-<p class="cal-hint" id="calHint">Un point signale une journée avec cours. Choisissez un jour pour ouvrir sa semaine.</p>
+<p class="cal-hint" id="calHint">Un point signale une journée avec cours ; les jours d'examen sont en rouge. Choisissez un jour pour ouvrir sa semaine.</p>
 <button class="btn sm" id="calToday" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.5M8 12.7v1.5M1.8 8h1.5M12.7 8h1.5"/></svg>Aujourd'hui</button>
+</footer>
+</section>
+</div>
+<div id="examsDialog" class="cal-dialog" hidden>
+<div class="cal-backdrop" data-exams-close></div>
+<section class="cal-panel exams-panel" role="dialog" aria-modal="true" aria-labelledby="examsTitle" aria-describedby="examsHint">
+<header class="cal-head">
+<div class="cal-heading">
+<p class="cal-kicker">Session d'examens</p>
+<h2 class="cal-title" id="examsTitle">Dates d'examen</h2>
+</div>
+<div class="cal-nav">
+<button class="btn icon ghost cal-close" id="examsClose" type="button" aria-label="Fermer les dates d'examen" title="Fermer (Échap)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6"/></svg></button>
+</div>
+</header>
+<div class="exams-next" id="examsNext" hidden></div>
+<ul class="exams-list" id="examsList"></ul>
+<p class="cal-summary" id="examsSummary"></p>
+<footer class="cal-foot">
+<p class="cal-hint" id="examsHint">Appuyez sur un examen pour ouvrir sa journée dans le planning.</p>
+<button class="btn sm" id="examsCalendar" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.4" y="3.4" width="11.2" height="10.2" rx="1.6"/><path d="M2.4 6.4h11.2M5.4 2.2v2.4M10.6 2.2v2.4"/></svg>Dans le calendrier</button>
 </footer>
 </section>
 </div>
@@ -1953,6 +2115,27 @@ function familyOf(text) {
   return "info";
 }
 
+/* ---------------------------------------------------------------- examens */
+/**
+ * CELCAT range les épreuves dans la catégorie de l'événement : « Examen
+ * Session 1 », « Examen Session 2 », « Examen de rattrapage », « Partiel »…
+ * Le contrôle continu n'en fait pas partie : c'est un cours, pas une session.
+ */
+const EXAM_TYPE_RE = /\b(?:examen|partiel|rattrapage)\w*/i;
+/** Module générique posé par CELCAT devant la matière d'une épreuve. */
+const GENERIC_EXAM_MODULE_RE = /^(?:examen|session|epreuve|partiel)\b/i;
+
+/** Vrai pour une épreuve publiée par l'université (jamais pour un rendez-vous personnel). */
+function isExamCourse(item) {
+  if (!item || item.source === "personal") return false;
+  return EXAM_TYPE_RE.test(stripAccents(String(item.type ?? "")));
+}
+
+/** Matière d'une épreuve : la vraie matière quand CELCAT la donne, sinon le titre. */
+function examSubject(item) {
+  return String(item?.subject || item?.title || "Examen");
+}
+
 /** Transforme un événement CELCAT brut en cours normalisé (sans DOM). */
 const parseCache = new WeakMap();
 function parseEvent(raw) {
@@ -2025,6 +2208,9 @@ function parseEventUncached(raw) {
   const background = String(raw.backgroundColor ?? "").toLowerCase();
   const cancelled = /annul|supprim|absent|indispon|report[ée]|gr[eè]ve|emp[eê]ch|ferm[eé]/i.test(`${type} ${raw.eventCategory ?? ""} ${notes}`) || ["#333333", "#333", "#ff0000", "#ff000080", "red"].includes(background);
   const title = modules[0] || stripResourceSuffix(moduleCodes[0] || "") || type || "Cours";
+  // Matière d'une épreuve : CELCAT ajoute parfois un module générique
+  // (« EXAMEN L2 SESSION 1 ») devant la vraie matière, qui ne dit rien à l'étudiant.
+  const subject = modules.find((name) => !GENERIC_EXAM_MODULE_RE.test(stripAccents(name))) || "";
   const startMin = minutesOf(start.slice(11, 16));
   const endMin = minutesOf(end.slice(11, 16));
   return {
@@ -2035,6 +2221,7 @@ function parseEventUncached(raw) {
     time: slotOf(startMin, endMin),
     type: type || "Cours",
     title,
+    subject,
     cat: familyOf(`${title} ${moduleCodes.join(" ")} ${type}`),
     codes: moduleCodes,
     room: rooms.join(" / "),
@@ -2250,6 +2437,7 @@ function liveCourse(item, dateISO) {
     endMin: item.endMin,
     type: item.type,
     title: item.title,
+    subject: item.subject ?? "",
     cat: item.cat,
     room: item.room,
     tag,
@@ -2834,7 +3022,7 @@ async function fetchSyncStatus() {
    ====================================================================== */
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
-let state_view = { weeks: [], index: 0, weekKey: null, mobileFilter: "all", target: null, weekendDate: null };
+let state_view = { weeks: [], index: 0, weekKey: null, mobileFilter: "all", target: null, weekendDate: null, exams: [] };
 const LAST_DAY_KEY = "schedule_last_day";
 function readLastDay() {
   try {
@@ -3355,6 +3543,29 @@ function calendarCourseCounts(year, month) {
   return counts;
 }
 
+/** Épreuves maintenues du mois affiché, regroupées par jour. */
+function calendarExamsByDay(year, month) {
+  const prefix = `${year}-${pad2(month + 1)}`;
+  const days = new Map();
+  for (const exam of state_view.exams) {
+    if (exam.isCancelled || !exam.date.startsWith(prefix)) continue;
+    const list = days.get(exam.date);
+    if (list) list.push(exam); else days.set(exam.date, [exam]);
+  }
+  return days;
+}
+
+/** Nombre d'épreuves par mois publié (pastille rouge sur le mois concerné). */
+function calendarExamMonths() {
+  const months = new Map();
+  for (const exam of state_view.exams) {
+    if (exam.isCancelled) continue;
+    const key = exam.date.slice(0, 7);
+    months.set(key, (months.get(key) ?? 0) + 1);
+  }
+  return months;
+}
+
 function renderCalendar() {
   const dialog = $("#calendarDialog");
   if (!dialog || dialog.hidden) return;
@@ -3371,16 +3582,20 @@ function renderCalendar() {
     for (const selector of ["#calNextMonth", "#calNextYear"]) { const button = $(selector); if (button) button.disabled = atMax; }
   }
 
+  const examMonths = calendarExamMonths();
   const monthsBox = $("#calMonths");
   if (monthsBox) {
     monthsBox.innerHTML = MONTHS_CHIP.map((name, index) => {
       const available = monthHasWeeks(year, index);
       const active = index === month;
-      return `<button class="cal-month${active ? " active" : ""}${available ? " available" : ""}" type="button" data-month="${index}" aria-pressed="${active}" ${available ? "" : "disabled"} title="${MONTHS_LONG[index]} ${year}${available ? "" : " — hors semestre"}">${name}</button>`;
+      const examCount = examMonths.get(`${year}-${pad2(index + 1)}`) ?? 0;
+      const examNote = examCount ? ` · ${examCount} examen${examCount > 1 ? "s" : ""}` : "";
+      return `<button class="cal-month${active ? " active" : ""}${available ? " available" : ""}${examCount ? " has-exam" : ""}" type="button" data-month="${index}" aria-pressed="${active}" ${available ? "" : "disabled"} title="${MONTHS_LONG[index]} ${year}${available ? "" : " — hors semestre"}${examNote}">${name}</button>`;
     }).join("");
   }
 
   const counts = calendarCourseCounts(year, month);
+  const examsByDay = calendarExamsByDay(year, month);
   const first = new Date(year, month, 1);
   const offset = (first.getDay() + 6) % 7;
   const today = todayISO();
@@ -3400,6 +3615,7 @@ function renderCalendar() {
     const published = state_view.weeks.includes(monday);
     const available = !outside && published && (weekday <= 4 || (weekday === 5 && weekHasSaturday(monday)));
     const count = counts.get(iso) ?? 0;
+    const exams = examsByDay.get(iso) ?? [];
     const classes = ["cal-day"];
     if (outside) classes.push("outside");
     if (weekday > 4) classes.push("weekend");
@@ -3407,8 +3623,11 @@ function renderCalendar() {
     if (!outside && monday === selectedMonday) classes.push("week-selected");
     if (iso === focusDay) classes.push("selected");
     if (!available) classes.push("unavailable");
-    const label = `${weekdayNames[weekday]} ${date.getDate()} ${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}${count ? `, ${count} cours` : ""}`;
-    cells.push(`<button class="${classes.join(" ")}" type="button" data-date="${iso}" ${available ? "" : "disabled"} aria-label="${escapeHtml(label)}"${iso === today ? ' aria-current="date"' : ""}><span class="cal-num">${date.getDate()}</span><span class="cal-dot${count ? " has" : ""}" aria-hidden="true"></span></button>`);
+    // Jour d'examen : bouton rouge, pastille « EXAM » et info-bulle détaillée.
+    if (exams.length) classes.push("exam");
+    const label = `${weekdayNames[weekday]} ${date.getDate()} ${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}${count ? `, ${count} cours` : ""}${exams.length ? `, ${exams.length} examen${exams.length > 1 ? "s" : ""}` : ""}`;
+    const tooltip = exams.length ? ` title="${escapeHtml(exams.map((exam) => `Examen — ${examSubject(exam)} (${String(exam.time).replace(" - ", " – ")})`).join(" · "))}"` : "";
+    cells.push(`<button class="${classes.join(" ")}" type="button" data-date="${iso}" ${available ? "" : "disabled"} aria-label="${escapeHtml(label)}"${iso === today ? ' aria-current="date"' : ""}${tooltip}><span class="cal-num">${date.getDate()}</span><span class="cal-dot${count ? " has" : ""}" aria-hidden="true"></span><span class="cal-tag" aria-hidden="true">EXAM</span></button>`);
   }
   const grid = $("#calGrid");
   if (grid) grid.innerHTML = cells.join("");
@@ -3416,9 +3635,11 @@ function renderCalendar() {
   const summary = $("#calSummary");
   if (summary) {
     const totalCourses = [...counts.values()].reduce((sum, value) => sum + value, 0);
+    const examDays = examsByDay.size;
+    const examNote = examDays ? ` · ${examDays} jour${examDays > 1 ? "s" : ""} d'examen` : "";
     summary.textContent = totalCourses
-      ? `${totalCourses} séance${totalCourses > 1 ? "s" : ""} sur ${counts.size} jour${counts.size > 1 ? "s" : ""} ce mois-ci`
-      : "Aucun cours publié ce mois-ci";
+      ? `${totalCourses} séance${totalCourses > 1 ? "s" : ""} sur ${counts.size} jour${counts.size > 1 ? "s" : ""} ce mois-ci${examNote}`
+      : examDays ? `${examDays} jour${examDays > 1 ? "s" : ""} d'examen ce mois-ci` : "Aucun cours publié ce mois-ci";
   }
 }
 
@@ -3431,16 +3652,19 @@ function stepCalendar(months) {
   renderCalendar();
 }
 
-function openCalendar() {
+/** Ouvre le calendrier sur un mois : celui de la semaine affichée, ou `anchorISO`. */
+function openCalendar(anchorISO) {
   const dialog = $("#calendarDialog");
   if (!dialog) return;
-  const anchor = state_view.weekKey ? parseISO(state_view.weekKey) : new Date();
+  const wanted = typeof anchorISO === "string" ? anchorISO : null;
+  const anchor = wanted ? parseISO(wanted) : state_view.weekKey ? parseISO(state_view.weekKey) : new Date();
   CAL.year = anchor.getFullYear();
   CAL.month = anchor.getMonth();
   dialog.hidden = false;
   $("#weekTitleBtn")?.setAttribute("aria-expanded", "true");
   renderCalendar();
-  const preferred = $("#calGrid .cal-day.week-selected:not(:disabled)")
+  const preferred = (wanted ? $(`#calGrid .cal-day[data-date="${wanted}"]`) : null)
+    ?? $("#calGrid .cal-day.week-selected:not(:disabled)")
     ?? $("#calGrid .cal-day.today:not(:disabled)")
     ?? $("#calGrid .cal-day:not(:disabled)");
   preferred?.focus({ preventScroll: true });
@@ -3491,21 +3715,7 @@ function initCalendar() {
     goToCalendarDate(button.dataset.date);
   });
   // Le panneau est modal : la tabulation reste à l'intérieur.
-  dialog.addEventListener("keydown", (event) => {
-    if (event.key !== "Tab") return;
-    const focusables = [...dialog.querySelectorAll("button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])")]
-      .filter((element) => element.getClientRects().length > 0);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    } else if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    }
-  });
+  dialog.addEventListener("keydown", (event) => keepFocusInside(dialog, event));
   // Flèches : on se déplace dans la grille comme dans un vrai calendrier.
   $("#calGrid")?.addEventListener("keydown", (event) => {
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
@@ -3519,6 +3729,177 @@ function initCalendar() {
       next.focus();
     }
   });
+}
+
+/** Garde la tabulation à l'intérieur d'un panneau modal. */
+function keepFocusInside(dialog, event) {
+  if (event.key !== "Tab") return;
+  const focusables = [...dialog.querySelectorAll("button:not(:disabled), [href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])")]
+    .filter((element) => element.getClientRects().length > 0);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  } else if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  }
+}
+
+/* ======================================================================
+   EXAMENS — bouton « Examens », liste précise des épreuves, jours en rouge
+   ====================================================================== */
+
+/** Toutes les épreuves publiées pour le groupe affiché, triées par date. */
+function collectExams() {
+  const exams = [];
+  for (const monday of Object.keys(state.weeks).sort()) {
+    const view = buildWeekView(monday, state_view.recurring);
+    for (const day of view.days) {
+      const iso = formatISO(day.realDate);
+      for (const item of day.courses) {
+        if (isExamCourse(item)) exams.push({ ...item, date: iso });
+      }
+    }
+  }
+  return exams.sort((a, b) => a.date.localeCompare(b.date) || a.startMin - b.startMin);
+}
+
+/** Épreuves encore à venir (aujourd'hui compris) et maintenues. */
+function upcomingExams(today = todayISO()) {
+  return state_view.exams.filter((exam) => !exam.isCancelled && exam.date >= today);
+}
+
+/** Nombre de jours entre aujourd'hui et une date ISO (0 = aujourd'hui). */
+function daysUntil(iso, from = todayISO()) {
+  return Math.round((parseISO(iso) - parseISO(from)) / 86400000);
+}
+function countdownLabel(days) {
+  if (days === 0) return "Aujourd'hui";
+  if (days === 1) return "Demain";
+  if (days > 1) return `Dans ${days} jours`;
+  return days === -1 ? "Hier" : `Il y a ${-days} jours`;
+}
+
+/** Bouton de la barre d'outils : nombre d'épreuves à venir. */
+function updateExamButton() {
+  const button = $("#examsBtn");
+  if (!button) return;
+  const upcoming = upcomingExams().length;
+  const count = $("#examsCount");
+  button.classList.toggle("empty", upcoming === 0);
+  button.title = upcoming ? `${upcoming} examen${upcoming > 1 ? "s" : ""} à venir` : "Aucun examen publié pour le moment";
+  button.setAttribute("aria-label", upcoming ? `${upcoming} examen${upcoming > 1 ? "s" : ""} à venir — voir les dates` : "Voir les dates d'examen");
+  if (count) {
+    count.textContent = String(upcoming);
+    count.hidden = upcoming === 0;
+  }
+}
+
+function examItemHTML(exam, today) {
+  const date = parseISO(exam.date);
+  const days = daysUntil(exam.date, today);
+  const navigable = dayIsNavigable(exam.date);
+  const time = String(exam.time).replace(" - ", " – ");
+  const subject = examSubject(exam);
+  const classes = ["exam-item"];
+  if (days < 0) classes.push("past");
+  if (exam.isCancelled) classes.push("cancelled");
+  const flag = exam.isCancelled ? '<span class="exam-flag">Annulé</span>' : "";
+  const label = `${subject} — ${WEEK_DAY_NAMES[weekdayIndex(exam.date)]} ${date.getDate()} ${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}, ${time}${exam.room ? `, ${exam.room}` : ""}${exam.isCancelled ? ", annulé" : ""}`;
+  return `<li><button class="${classes.join(" ")}" type="button" data-date="${escapeHtml(exam.date)}" ${navigable ? "" : "disabled"} aria-label="${escapeHtml(label)}"${navigable ? "" : ' title="Cette journée n\'est pas encore consultable"'}>`
+    + `<span class="exam-date" aria-hidden="true"><span class="exam-weekday">${WEEK_DAY_SHORT[weekdayIndex(exam.date)]}</span><span class="exam-day">${date.getDate()}</span><span class="exam-month">${MONTHS[date.getMonth()]} ${date.getFullYear()}</span></span>`
+    + `<span class="exam-main"><span class="exam-subject">${flag}${escapeHtml(subject)}</span><span class="exam-meta">${escapeHtml([time, exam.room].filter(Boolean).join(" · "))}</span></span>`
+    + `<span class="exam-when">${escapeHtml(countdownLabel(days))}</span></button></li>`;
+}
+
+function renderExams() {
+  const dialog = $("#examsDialog");
+  if (!dialog || dialog.hidden) return;
+  const today = todayISO();
+  const all = state_view.exams;
+  const upcoming = all.filter((exam) => exam.date >= today);
+  const past = all.filter((exam) => exam.date < today).reverse();
+  const next = upcoming.find((exam) => !exam.isCancelled);
+  const nextBox = $("#examsNext");
+  if (nextBox) {
+    nextBox.hidden = !next;
+    if (next) {
+      const date = parseISO(next.date);
+      nextBox.innerHTML = `<p class="exams-next-kicker">Prochain examen · ${escapeHtml(countdownLabel(daysUntil(next.date, today)).toLowerCase())}</p>`
+        + `<p class="exams-next-date">${WEEK_DAY_NAMES[weekdayIndex(next.date)]} ${date.getDate()} ${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}</p>`
+        + `<p class="exams-next-sub"><b>${escapeHtml(examSubject(next))}</b> · ${escapeHtml(String(next.time).replace(" - ", " – "))}${next.room ? ` · ${escapeHtml(next.room)}` : ""}</p>`;
+    }
+  }
+  const list = $("#examsList");
+  if (list) {
+    list.innerHTML = all.length
+      ? `${upcoming.map((exam) => examItemHTML(exam, today)).join("")}${past.length ? `<li class="exams-sep">Déjà passés</li>${past.map((exam) => examItemHTML(exam, today)).join("")}` : ""}`
+      : '<li class="exams-empty">Aucun examen publié pour le moment. Les dates s\'affichent ici dès que l\'université les publie.</li>';
+  }
+  const summary = $("#examsSummary");
+  if (summary) {
+    const active = upcoming.filter((exam) => !exam.isCancelled);
+    const days = new Set(active.map((exam) => exam.date)).size;
+    summary.textContent = !all.length ? "" : active.length
+      ? `${active.length} examen${active.length > 1 ? "s" : ""} à venir sur ${days} jour${days > 1 ? "s" : ""}`
+      : "Aucun examen à venir dans le planning publié";
+  }
+}
+
+function openExams() {
+  const dialog = $("#examsDialog");
+  if (!dialog) return;
+  dialog.hidden = false;
+  $("#examsBtn")?.setAttribute("aria-expanded", "true");
+  renderExams();
+  ($("#examsList .exam-item") ?? $("#examsClose"))?.focus({ preventScroll: true });
+  try { navigator.vibrate?.(6); } catch {}
+}
+
+function closeExams(restoreFocus = true) {
+  const dialog = $("#examsDialog");
+  if (!dialog || dialog.hidden) return;
+  dialog.hidden = true;
+  $("#examsBtn")?.setAttribute("aria-expanded", "false");
+  if (restoreFocus) $("#examsBtn")?.focus({ preventScroll: true });
+}
+
+/** Ouvre la journée d'un examen ; si elle n'est pas encore consultable, son mois dans le calendrier. */
+function goToExamDate(iso) {
+  closeExams(false);
+  if (dayIsNavigable(iso)) showDay(iso);
+  else openCalendar(iso);
+}
+
+/** Recalcule les épreuves (données ou TD modifiés) et met l'interface à jour. */
+function refreshExams() {
+  state_view.exams = collectExams();
+  updateExamButton();
+  if (!$("#examsDialog")?.hidden) renderExams();
+  if (!$("#calendarDialog")?.hidden) renderCalendar();
+}
+
+function initExams() {
+  const dialog = $("#examsDialog");
+  if (!dialog) return;
+  $("#examsBtn")?.addEventListener("click", openExams);
+  $("#examsClose")?.addEventListener("click", () => closeExams());
+  dialog.querySelector("[data-exams-close]")?.addEventListener("click", () => closeExams());
+  $("#examsList")?.addEventListener("click", (event) => {
+    const button = event.target.closest?.(".exam-item");
+    if (!button || button.disabled) return;
+    goToExamDate(button.dataset.date);
+  });
+  $("#examsCalendar")?.addEventListener("click", () => {
+    const next = upcomingExams()[0] ?? state_view.exams[state_view.exams.length - 1];
+    closeExams(false);
+    openCalendar(next?.date);
+  });
+  // Le panneau est modal : la tabulation reste à l'intérieur.
+  dialog.addEventListener("keydown", (event) => keepFocusInside(dialog, event));
 }
 
 /* ======================================================================
@@ -3651,6 +4032,7 @@ function changeTd(tdValue) {
   syncTdSelector();
   // Re-filtre les annulations récurrentes (dépendent du TD) et re-rend
   state_view.recurring = findRecurringCancellations(state.weeks);
+  refreshExams();
   const target = findTarget();
   renderWeek(state_view.index, { target });
   buildPrint();
@@ -3913,6 +4295,7 @@ async function loadEverything(options = {}) {
       console.warn("[edt] data/edt.json indisponible :", error.message);
     }
     state_view.weeks = buildWeekList();
+    refreshExams();
     return { changed: `${JSON.stringify(state.weeks)}|${JSON.stringify(state.changes)}` !== before };
   })().finally(() => { loadPromise = null; });
   return loadPromise;
@@ -3965,6 +4348,7 @@ function initialize() {
   initMoreMenu();
   initImportDialog();
   initCalendar();
+  initExams();
   startSky();
   const cached = readCacheSync();
   if (cached?.weeks) {
@@ -3977,6 +4361,7 @@ function initialize() {
     state_view.recurring = findRecurringCancellations(state.weeks);
   }
   state_view.weeks = buildWeekList();
+  refreshExams();
   const openingDate = scheduleOpeningDateISO();
   const requested = params.get("week");
   const wanted = requested ? mondayOf(requested) : mondayOf(openingDate);
@@ -4028,8 +4413,10 @@ function initialize() {
 
 addEventListener("keydown", (event) => {
   if (event.key === "Escape" && $("#calendarDialog") && !$("#calendarDialog").hidden) { closeCalendar(); return; }
+  if (event.key === "Escape" && $("#examsDialog") && !$("#examsDialog").hidden) { closeExams(); return; }
   if (event.key === "Escape" && $("#holdDialog") && !$("#holdDialog").hidden) { closeHoldDialog(); return; }
   if ($("#holdDialog") && !$("#holdDialog").hidden) return;
+  if ($("#examsDialog") && !$("#examsDialog").hidden) return;
   const tag = event.target?.tagName;
   if (tag === "SELECT" || tag === "INPUT" || tag === "TEXTAREA" || event.target?.closest?.("#tdSelectorWrap")) return;
   if (event.shiftKey && event.key === "ArrowLeft") { stepDay(-1); return; }
@@ -4176,7 +4563,7 @@ document.addEventListener("visibilitychange", () => {
 addEventListener("DOMContentLoaded", initialize);
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { parseEvent, isMyCourse, tagForLiveCourse, buildWeek, weeksFromEvents, findRecurringCancellations, mondayOf, addDaysISO, slotOf, familyOf, normalizeModuleName, normalizeGroupCode, decodeEntities, courseLinkFor, COURSE_LINKS, courseLinkLabel, dayIsNavigable, focusedDayISO, showDay, stepDay };
+  module.exports = { parseEvent, isMyCourse, isExamCourse, examSubject, tagForLiveCourse, buildWeek, weeksFromEvents, findRecurringCancellations, mondayOf, addDaysISO, slotOf, familyOf, normalizeModuleName, normalizeGroupCode, decodeEntities, courseLinkFor, COURSE_LINKS, courseLinkLabel, dayIsNavigable, focusedDayISO, showDay, stepDay };
 }
 
 </script>

@@ -196,6 +196,28 @@ et ramène à aujourd'hui d'un clic.
 - Au clavier : `←` / `→` changent de semaine, `Maj + ←` / `Maj + →` changent de
   jour.
 
+## Dates d'examen : en rouge, et un bouton « Examens »
+
+Les épreuves publiées par l'université (catégorie CELCAT « Examen Session 1 »,
+« Examen de rattrapage », « Partiel »…) sont mises en avant partout où l'on
+cherche une date :
+
+- **Dans le calendrier** (bouton du titre de la semaine, ou `C` au clavier) : les
+  jours d'examen sont des **boutons rouges** avec la pastille `EXAM` ; l'info-bulle
+  donne la matière et l'horaire, et le résumé du mois annonce le nombre de jours
+  d'examen. La barre des mois porte une pastille rouge sur chaque mois concerné.
+- **Bouton « Examens »** de la barre d'outils (icône seule sur téléphone), avec le
+  nombre d'épreuves à venir : il ouvre la liste précise des examens — date,
+  horaire, matière, salle, compte à rebours — et un clic sur une ligne ouvre la
+  journée dans le planning. « Dans le calendrier » ouvre le mois du prochain
+  examen.
+
+Quand CELCAT ajoute un module générique (« EXAMEN L2 SESSION 1 ») devant la
+matière, c'est la vraie matière qui est affichée. Le **contrôle continu** n'est
+pas compté comme un examen : la détection se règle à un seul endroit dans
+`index.html` (`EXAM_TYPE_RE`, section `CORE-START`). Une épreuve annulée reste
+listée, barrée, et son jour n'est pas marqué en rouge.
+
 ## Ce que le navigateur retient
 
 Tout est stocké uniquement dans le navigateur (`localStorage`), aucun serveur ne
