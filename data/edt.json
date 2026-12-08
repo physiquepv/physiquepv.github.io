@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T15:17:49.013Z",
+  "generatedAt": "2026-12-08T15:43:50.775Z",
   "group": "S3MIASHS",
   "tdGroup": "S3MIASHS TD 2",
   "label": "L2 MIASHS — Semestre 3",
@@ -29,21 +29,6 @@
   ],
   "source": "https://edt.uvsq.fr/cal?vt=agendaWeek&et=group&fid0=S3MIASHS",
   "fetchedWeeks": [
-    "2026-08-24",
-    "2026-08-31",
-    "2026-09-07",
-    "2026-09-14",
-    "2026-09-21",
-    "2026-09-28",
-    "2026-10-05",
-    "2026-10-12",
-    "2026-10-19",
-    "2026-10-26",
-    "2026-11-02",
-    "2026-11-09",
-    "2026-11-16",
-    "2026-11-23",
-    "2026-11-30",
     "2026-12-07",
     "2026-12-14",
     "2026-12-21",
@@ -51,7 +36,7 @@
     "2027-01-04",
     "2027-01-11"
   ],
-  "contentHash": "b5b08ca-97790",
+  "contentHash": "c1b0691d-97302",
   "changes": [
     {
       "kind": "added",
@@ -663,6 +648,30 @@
         "time": "17:10 - 18:40",
         "room": "AMPHI A - DESCARTES / AMPHI BERTIN - BUFFON",
         "type": "Option de Réservation",
+        "cancelled": false
+      }
+    },
+    {
+      "kind": "removed",
+      "date": "2026-12-10",
+      "startMin": 680,
+      "endMin": 770,
+      "time": "11:20 - 12:50",
+      "title": "Analyse 2 et Algèbre linéaire 2",
+      "type": "CM",
+      "room": "AMPHI G - FERMAT",
+      "cat": "maths",
+      "groups": [
+        "S3MIASHS",
+        "S3PHYSIQUE"
+      ],
+      "eventId": "-1742255826:1073733534:17:5784295:17",
+      "reason": "",
+      "detectedAt": "2026-12-08T15:43:50.775Z",
+      "previous": {
+        "time": "11:20 - 12:50",
+        "room": "AMPHI G - FERMAT",
+        "type": "CM",
         "cancelled": false
       }
     },
@@ -3629,7 +3638,7 @@
     },
     "2026-12-07": {
       "monday": "2026-12-07",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3742,18 +3751,6 @@
           "teacher": "Demba Diarra"
         },
         {
-          "id": "-1742255826:1073733534:17:5784295:17",
-          "start": "2026-12-10T11:20:00",
-          "end": "2026-12-10T12:50:00",
-          "description": "CM\r\n\r\n<br />\r\n\r\nL2 MIASHS S3 ( S3MIASHS ) [S3MIASHS]<br />L2 Physique S3 ( S3 PHYSIQUE ) [S3PHYSIQUE]\r\n\r\n<br />\r\n\r\nAMPHI G - FERMAT (117 / 57)\r\n\r\n<br />\r\n\r\nLSMA302-Analyse 2 et Alg&#232;bre lin&#233;aire 2 [LSMA302]\r\n\r\n<br />\r\n\r\n\r\n",
-          "eventCategory": "CM",
-          "backgroundColor": "#00FFFF",
-          "modules": [
-            "LSMA302"
-          ],
-          "teacher": "Oleksiy Khorunzhiy"
-        },
-        {
           "id": "-1742255826:1073733534:17:5779512:17",
           "start": "2026-12-10T13:50:00",
           "end": "2026-12-10T17:00:00",
@@ -3816,7 +3813,7 @@
     },
     "2026-12-14": {
       "monday": "2026-12-14",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -3968,21 +3965,21 @@
     },
     "2026-12-21": {
       "monday": "2026-12-21",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2026-12-28": {
       "monday": "2026-12-28",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": []
     },
     "2027-01-04": {
       "monday": "2027-01-04",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
@@ -4039,7 +4036,7 @@
     },
     "2027-01-11": {
       "monday": "2027-01-11",
-      "fetchedAt": "2026-12-07T15:17:49.013Z",
+      "fetchedAt": "2026-12-08T15:43:50.775Z",
       "endpoint": "/Home/GetCalendarData",
       "calView": "agendaWeek",
       "events": [
